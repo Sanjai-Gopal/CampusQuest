@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import App from './App';
+import { RetroButton } from './components/RetroButton';
+import { RetroCard } from './components/RetroCard';
 
 describe('App shell and 5-tab routing', () => {
   it('renders the application heading and hides Admin tab for student role', () => {
@@ -29,5 +31,21 @@ describe('App shell and 5-tab routing', () => {
     expect(renderToStaticMarkup(<App initialPath="/map" />)).toContain('Interactive Campus Map');
     expect(renderToStaticMarkup(<App initialPath="/eats" />)).toContain('Campus &amp; Jhalwa Eats');
     expect(renderToStaticMarkup(<App initialPath="/profile" />)).toContain('Explorer Profile');
+  });
+
+  it('applies day/night theme attributes and renders RetroCard and RetroButton', () => {
+    const dayHtml = renderToStaticMarkup(<App initialPath="/explore" initialTheme="day" />);
+    const nightHtml = renderToStaticMarkup(<App initialPath="/explore" initialTheme="night" />);
+    expect(dayHtml).toContain('data-theme="day"');
+    expect(nightHtml).toContain('data-theme="night"');
+
+    const cardHtml = renderToStaticMarkup(
+      <RetroCard title="Night Canteen" badge="OPEN" badgeTone="open">
+        <RetroButton variant="success">Claim +20 XP</RetroButton>
+      </RetroCard>
+    );
+    expect(cardHtml).toContain('nes-container');
+    expect(cardHtml).toContain('cq-badge-open');
+    expect(cardHtml).toContain('nes-btn is-success');
   });
 });

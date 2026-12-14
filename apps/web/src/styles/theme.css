@@ -1,0 +1,91 @@
+@theme {
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-retro: 'VT323', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cq-bg: var(--cq-bg);
+  --color-cq-surface: var(--cq-surface);
+  --color-cq-surface-alt: var(--cq-surface-alt);
+  --color-cq-ink: var(--cq-ink);
+  --color-cq-muted: var(--cq-muted);
+  --color-cq-border: var(--cq-border);
+  --color-cq-accent: var(--cq-accent);
+  --color-cq-open: var(--cq-open);
+  --color-cq-closed: var(--cq-closed);
+  --color-cq-xp: var(--cq-xp);
+}
+
+:root,
+[data-theme='day'] {
+  --cq-bg: #f6f1dc;
+  --cq-surface: #fffdf5;
+  --cq-surface-alt: #ebe3c5;
+  --cq-ink: #1e1b18;
+  --cq-muted: #5c5549;
+  --cq-border: #212529;
+  --cq-accent: #209cee;
+  --cq-accent-ink: #ffffff;
+  --cq-open: #2f9e44;
+  --cq-closed: #d9480f;
+  --cq-xp: #f59f00;
+  --cq-shadow: 4px 4px 0px #212529;
+}
+
+[data-theme='night'] {
+  --cq-bg: #121526;
+  --cq-surface: #1b2038;
+  --cq-surface-alt: #252c4a;
+  --cq-ink: #f4f1de;
+  --cq-muted: #a6b0cf;
+  --cq-border: #7c89b8;
+  --cq-accent: #5fa8ff;
+  --cq-accent-ink: #0f1322;
+  --cq-open: #40c057;
+  --cq-closed: #ff6b6b;
+  --cq-xp: #ffd43b;
+  --cq-shadow: 4px 4px 0px #090b14;
+}
+
+.cq-shell {
+  background-color: var(--cq-bg);
+  color: var(--cq-ink);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.cq-pixel-heading {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.02em;
+}
+
+.cq-retro-card {
+  background-color: var(--cq-surface);
+  color: var(--cq-ink);
+  border: 3px solid var(--cq-border);
+  box-shadow: var(--cq-shadow);
+}
+
+.cq-retro-btn {
+  font-family: var(--font-pixel);
+  border: 3px solid var(--cq-border);
+  box-shadow: 3px 3px 0px var(--cq-border);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.cq-retro-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--cq-border);
+}
+
+.cq-badge-open {
+  background-color: var(--cq-open);
+  color: #ffffff;
+}
+
+.cq-badge-closed {
+  background-color: var(--cq-closed);
+  color: #ffffff;
+}
+
+.cq-badge-xp {
+  background-color: var(--cq-xp);
+  color: #1e1b18;
+}

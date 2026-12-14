@@ -1,5 +1,8 @@
+import { RetroButton } from './RetroButton';
+
 export type TabId = 'explore' | 'map' | 'eats' | 'profile' | 'admin';
 export type UserRole = 'student' | 'moderator';
+export type ThemeMode = 'day' | 'night';
 
 export interface NavItem {
   id: TabId;
@@ -20,8 +23,10 @@ interface NavbarProps {
   appName: string;
   activeTab: TabId;
   role: UserRole;
+  theme: ThemeMode;
   onNavigate: (path: `/${TabId}`) => void;
   onRoleChange: (role: UserRole) => void;
+  onToggleTheme: () => void;
 }
 
 function TabIcon({ id }: { id: TabId }) {
@@ -106,14 +111,16 @@ export default function Navbar({
   appName,
   activeTab,
   role,
+  theme,
   onNavigate,
   onRoleChange,
+  onToggleTheme,
 }: NavbarProps) {
   const visibleItems = NAV_ITEMS.filter((item) => !item.moderatorOnly || role === 'moderator');
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b-4 border-[var(--cq-border)] bg-[var(--cq-surface)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
           <a
             href="/explore"
@@ -121,12 +128,12 @@ export default function Navbar({
               e.preventDefault();
               onNavigate('/explore');
             }}
-            className="flex min-w-0 items-center gap-2 text-slate-900"
+            className="flex min-w-0 items-center gap-2 text-[var(--cq-ink)]"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
+            <span className="cq-pixel-heading flex h-8 w-8 shrink-0 items-center justify-center border-2 border-[var(--cq-border)] bg-[var(--cq-accent)] text-[10px] font-bold text-[var(--cq-accent-ink)]">
               CQ
             </span>
-            <h1 className="truncate text-base font-semibold tracking-tight sm:text-lg">
+            <h1 className="cq-pixel-heading truncate text-xs font-semibold tracking-tight sm:text-sm">
               {appName}
             </h1>
           </a>
@@ -156,11 +163,20 @@ export default function Navbar({
             })}
           </nav>
 
-          <div
-            className="flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs"
-            role="group"
-            aria-label="Active role preview"
-          >
+          <div className="flex shrink-0 items-center gap-2">
+            <RetroButton
+              size="sm"
+              variant="warning"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === 'day' ? 'night' : 'day'} palette`}
+            >
+              {theme === 'day' ? 'Night' : 'Day'}
+            </RetroButton>
+            <div
+              className="flex shrink-0 items-center rounded-lg border-2 border-[var(--cq-border)] bg-[var(--cq-surface-alt)] p-0.5 text-xs"
+              role="group"
+              aria-label="Active role preview"
+            >
             <button
               type="button"
               onClick={() => onRoleChange('student')}
@@ -184,12 +200,13 @@ export default function Navbar({
               Mod
             </button>
           </div>
+          </div>
         </div>
       </header>
 
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-4 border-[var(--cq-border)] bg-[var(--cq-surface)] md:hidden"
       >
         <div
           className={`mx-auto grid max-w-md ${
